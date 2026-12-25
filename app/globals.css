@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-space-grotesk: 'Space Grotesk', system-ui, sans-serif;
+  --font-devanagari: 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0b0b0d;
+  color: #e4e4e7;
+  overflow: hidden;
+  height: 100%;
+}
+
+/* Flat precision studio borders — zero card shadows, zero neon blobs */
+.studio-btn {
+  background-color: #1c1c20;
+  border: 1px solid #2b2b31;
+  color: #d4d4d8;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.studio-btn:hover:not(:disabled) {
+  background-color: #24242a;
+  border-color: #3a3a42;
+  color: #f4f4f5;
+}
+
+.studio-btn:active:not(:disabled) {
+  background-color: #18181c;
+}
+
+.timecode {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark scrollbars only for narrow inspector overflow if screen height is tiny */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2b31;
+  border-radius: 3px;
+}

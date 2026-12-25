@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app/api/direct/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/take/route.ts": {
+      "maxDuration": 120
+    }
+  }
+}

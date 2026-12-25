@@ -1,0 +1,26 @@
+# Private internal notes, raw logs, and embargo-sensitive planning (NEVER commit)
+docs/private/
+
+# Secrets and local environment (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Pipeline raw downloads & lossless WAV intermediates (only compact MP3/MP4 ship)
+pipeline/raw/
+pipeline/work/
+*.mkv
+*.wav
+
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
