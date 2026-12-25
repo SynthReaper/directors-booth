@@ -16,6 +16,24 @@ Built solo for the **Sarvam Year-End Hackathon** (Beta Testers track, Dec 25–3
 - **Director's Note Retake (Optional Live):** Turn plain-English notes into validated delivery controls (emotion tag, sound tags, pace, pitch, loudness, punctuation) without changing a single Hindi word. Offline presets continue working even with the API turned off.
 - **Inspector & Beta Feedback Export:** Inspect exact applied settings, checks (`wordsOk`, `fitRatio`, warnings), redacted request IDs, flag misses, and download a JSON feedback report.
 
+## Sarvam Products Used
+
+| Product | Where It Runs | Role |
+| --- | --- | --- |
+| **Bulbul** (Sarvam's latest TTS model) | `pipeline/00_audition.py`, `pipeline/05_takes.py`, `app/api/take/route.ts` | Generates `take-0` (untagged same-voice baseline) and directed takes with emotion/sound tags, pace, pitch, and loudness |
+| **Sarvam 105B** | `pipeline/03_adapt.py`, `lib/sarvam.ts`, `app/api/direct/route.ts` | Turns plain-English director notes into structured, word-safe delivery settings |
+| **Saaras** | `pipeline/02_lines.py` | Speech-to-text diarization & round-trip cue checks (`/speech-to-text`) |
+| **Mayura / Sarvam Translate** | `pipeline/03_adapt.py` | Modern-colloquial English → Hindi dialogue adaptation (`/translate`) |
+| **Sarvam Prism** | `pipeline/03_adapt.py` | Text-only QA checking meaning preservation and emotion fit (`prism_qa_check`) |
+
+## Supported Indian Languages (10)
+
+Compact language switcher in the top studio bar (`lib/languages.ts`) passing `language_code` and catalog voices through `/api/take`:
+
+`hi-IN` (Hindi) · `mr-IN` (Marathi) · `ta-IN` (Tamil) · `te-IN` (Telugu) · `kn-IN` (Kannada) · `pa-IN` (Punjabi) · `bn-IN` (Bengali) · `gu-IN` (Gujarati) · `ml-IN` (Malayalam) · `od-IN` (Odia)
+
+*(Pre-rendered Hindi scene media ships in `public/scene/`: `clip.mp4`, `-16 LUFS` `orig_en.mp3`, zero-bleed studio `bed.mp3`, verified cues 6–12, and RMS envelopes. Hindi directed takes + additional pre-rendered languages follow in the next update.)*
+
 ## Architecture
 
 - **Offline Python pipeline (`pipeline/`):** Cuts *Sintel*, extracts `orig_en.mp3` and 5.1 center-drop `bed.mp3` (all normalized to `-16 LUFS`), adapts Hindi dialogue with Mayura + Sarvam 105B + Sarvam Prism (text-only QA), synthesizes `take-0` + 3 directed takes using Sarvam's latest TTS model, checks clips with Saaras, computes RMS loudness sparklines, and transcodes committed assets to compact 128–160 kbps `.mp3`.
