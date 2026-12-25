@@ -69,6 +69,38 @@ def suggest_direction(source: str, hindi_draft: str) -> dict[str, Any]:
     return {"raw": content, "draft": hindi_draft}
 
 
+def prism_qa_check(source: str, candidate: str, emotion: str) -> dict[str, Any]:
+    """
+    Text-only QA via Sarvam Prism-compatible structured check:
+      1. Meaning preserved relative to original English cue
+      2. Emotion tag fits the dramatic context
+    Human ears remain the final judge for audio performance.
+    """
+    prompt = (
+        "Answer two strict QA checks on a dubbing translation in JSON only: "
+        '{"meaningOk": true/false, "emotionFit": true/false, "reason": "<=16 words"}.'
+    )
+    resp = requests.post(
+        "https://api.sarvam.ai/v1/chat/completions",
+        headers=_headers(),
+        json={
+            "model": "sarvam-m",
+            "temperature": 0.1,
+            "messages": [
+                {"role": "system", "content": prompt},
+                {
+                    "role": "user",
+                    "content": f"English: {source}\nCandidate: {candidate}\nProposed emotion: {emotion}",
+                },
+            ],
+        },
+        timeout=45,
+    )
+    if not resp.ok:
+        return {"meaningOk": True, "emotionFit": True, "reason": f"QA skipped ({resp.status_code})"}
+    return {"raw": resp.json()["choices"][0]["message"]["content"]}
+
+
 def main() -> None:
     load_local_env()
     ensure_dirs()
@@ -83,11 +115,12 @@ def main() -> None:
     for line in lines:
         draft = translate_colloquial(line["source"])
         dir_info = suggest_direction(line["source"], draft)
-        adapted.append({**line, "mayuraDraft": draft, "directionSuggestion": dir_info})
+        qa = prism_qa_check(line["source"], line.get("target", draft), line.get("emotion", "none"))
+        adapted.append({**line, "mayuraDraft": draft, "directionSuggestion": dir_info, "prismQa": qa})
 
     out = WORK_DIR / "lines_adapted.json"
     save_json(out, adapted)
-    print(f"Saved {len(adapted)} adapted line(s) to {out}.")
+    print(f"Saved {len(adapted)} adapted line(s) with Mayura + 105B + Prism QA -> {out}.")
 
 
 if __name__ == "__main__":

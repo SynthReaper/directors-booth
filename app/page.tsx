@@ -27,6 +27,7 @@ export default function DirectorsBoothPage() {
   const [manifest, setManifest] = useState<SceneManifest>(() => rawManifest as SceneManifest);
   const [selectedLineId, setSelectedLineId] = useState<string>(manifest.lines[0]?.id ?? '');
   const [mode, setMode] = useState<TrackMode>('directed');
+  const [languageCode, setLanguageCode] = useState<string>('hi-IN');
   const [isPlaying, setIsPlaying] = useState(false);
   const [audioReady, setAudioReady] = useState(!manifest.mediaReady);
   const [currentTime, setCurrentTime] = useState(0);
@@ -206,6 +207,7 @@ export default function DirectorsBoothPage() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             lineId: selectedLine.id,
+            languageCode,
             emotion: directJson.emotion,
             pace: directJson.pace,
             pitch: directJson.pitch,
@@ -257,7 +259,7 @@ export default function DirectorsBoothPage() {
         setRetakeBusy(false);
       }
     },
-    [pickedTake, selectedLine]
+    [languageCode, pickedTake, selectedLine]
   );
 
   useEffect(() => {
@@ -317,12 +319,14 @@ export default function DirectorsBoothPage() {
       <div className="flex h-dvh w-screen flex-col overflow-hidden bg-[#0B0B0D]">
         <TopBar
           mode={mode}
+          languageCode={languageCode}
           blindActive={blindActive}
           rythmoOpen={rythmoOpen}
           inspectorOpen={inspectorOpen}
           creditLine={manifest.creditLine}
           licenseUrl={manifest.licenseUrl}
           onChangeMode={handleChangeMode}
+          onChangeLanguage={setLanguageCode}
           onToggleRythmo={() => setRythmoOpen((o) => !o)}
           onToggleInspector={() => setInspectorOpen((o) => !o)}
           onToggleBlind={() => {

@@ -104,6 +104,7 @@ export interface SynthResult {
 export async function synthesizeLiveTake(params: {
   text: string;
   speaker: string;
+  languageCode?: string;
   pace: number;
   pitch: number;
   loudness: number;
@@ -116,7 +117,7 @@ export async function synthesizeLiveTake(params: {
   const body = JSON.stringify({
     model: serverEnv.ttsModel,
     text: params.text,
-    language_code: 'hi-IN',
+    language_code: params.languageCode ?? 'hi-IN',
     speaker: params.speaker,
     pace: params.pace,
     pitch: params.pitch,

@@ -4,16 +4,19 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowsLeftRight, FilmStrip, Info, SlidersHorizontal, X } from '@phosphor-icons/react';
 import { BoothLogo } from './BrandMark';
+import { SUPPORTED_LANGUAGES } from '@/lib/languages';
 import type { TrackMode } from '@/lib/types';
 
 interface TopBarProps {
   mode: TrackMode;
+  languageCode: string;
   blindActive: boolean;
   rythmoOpen: boolean;
   inspectorOpen: boolean;
   creditLine: string;
   licenseUrl: string;
   onChangeMode: (mode: TrackMode) => void;
+  onChangeLanguage: (code: string) => void;
   onToggleBlind: () => void;
   onToggleRythmo: () => void;
   onToggleInspector: () => void;
@@ -21,12 +24,14 @@ interface TopBarProps {
 
 export function TopBar({
   mode,
+  languageCode,
   blindActive,
   rythmoOpen,
   inspectorOpen,
   creditLine,
   licenseUrl,
   onChangeMode,
+  onChangeLanguage,
   onToggleBlind,
   onToggleRythmo,
   onToggleInspector,
@@ -86,8 +91,21 @@ export function TopBar({
           })}
         </div>
 
-        {/* Right: Flat utility toggles */}
+        {/* Right: Language selector & flat utility toggles */}
         <div className="flex items-center gap-1.5">
+          <select
+            value={languageCode}
+            onChange={(e) => onChangeLanguage(e.target.value)}
+            aria-label="Target Indian language"
+            className="h-7 rounded border border-[#2B2B31] bg-[#0B0B0D] px-2 text-[11px] text-zinc-200 focus:border-amber-500 focus:outline-none"
+          >
+            {SUPPORTED_LANGUAGES.map((lang) => (
+              <option key={lang.code} value={lang.code}>
+                {lang.label} ({lang.code.split('-')[0].toUpperCase()})
+              </option>
+            ))}
+          </select>
+
           <button
             type="button"
             onClick={onToggleBlind}

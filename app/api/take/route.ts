@@ -14,6 +14,7 @@ import {
   readQuotaCookie,
 } from '@/lib/rateLimit';
 import { redactSecrets, synthesizeLiveTake } from '@/lib/sarvam';
+import { getLanguageOption } from '@/lib/languages';
 import type { SceneManifest } from '@/lib/types';
 
 export const maxDuration = 120;
@@ -29,6 +30,7 @@ function extractCookie(header: string | null, name: string): string | undefined 
 
 interface TakeRequestBody {
   lineId: string;
+  languageCode?: string;
   emotion?: string;
   pace?: number;
   pitch?: number;
@@ -107,9 +109,18 @@ export async function POST(request: Request) {
   });
 
   try {
+    const lang = getLanguageOption(body.languageCode ?? 'hi-IN');
+    const speaker =
+      lang.code === 'hi-IN'
+        ? line.speakerVoice
+        : line.speaker === 'sintel'
+          ? lang.sintelVoice
+          : lang.shamanVoice;
+
     const result = await synthesizeLiveTake({
       text: taggedText,
-      speaker: line.speakerVoice,
+      speaker,
+      languageCode: lang.code,
       ...controls,
     });
 

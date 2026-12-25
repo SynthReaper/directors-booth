@@ -107,6 +107,34 @@ export function InspectorDrawer({
               </div>
             )}
 
+            <div className="space-y-1.5 rounded-sm border border-[#222226] bg-[#0B0B0D] p-2.5">
+              <div className="timecode text-[9px] uppercase tracking-wider text-zinc-500">
+                Pipeline Stack
+              </div>
+              <dl className="space-y-1 text-[10px]">
+                <div className="flex justify-between">
+                  <dt className="text-zinc-400">STT / Round-trip QA</dt>
+                  <dd className="timecode text-zinc-200">Saaras</dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-zinc-400">Colloquial adaptation</dt>
+                  <dd className="timecode text-zinc-200">Mayura</dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-zinc-400">Direction &amp; rewrite</dt>
+                  <dd className="timecode text-zinc-200">Sarvam 105B</dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-zinc-400">Meaning &amp; emotion QA</dt>
+                  <dd className="timecode text-zinc-200">Sarvam Prism</dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-zinc-400">Voice performance</dt>
+                  <dd className="timecode text-amber-400">Latest TTS</dd>
+                </div>
+              </dl>
+            </div>
+
             <div className="space-y-2 rounded-sm border border-[#222226] bg-[#0B0B0D] p-2.5">
               <div className="timecode text-[9px] uppercase tracking-wider text-zinc-500">
                 Log Issue
