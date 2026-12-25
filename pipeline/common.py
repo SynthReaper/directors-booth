@@ -11,6 +11,14 @@ from typing import Any
 
 from dotenv import load_dotenv
 
+# Use the OS native certificate store when available (fixes Windows TLS CA chains cleanly)
+try:
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 WORK_DIR = REPO_ROOT / "pipeline" / "work"
 RAW_DIR = REPO_ROOT / "pipeline" / "raw"

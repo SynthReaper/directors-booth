@@ -41,14 +41,21 @@ def load_env_values(env_path: Path) -> dict[str, str]:
     return values
 
 
+PUBLIC_ORIGINS = {"https://api.sarvam.ai", "https://api.sarvam.ai/"}
+
+
 def collect_forbidden_terms(env_path: Path) -> list[tuple[str, str]]:
-    """Return (label, non-empty secret) pairs, skipping empty env vars."""
+    """Return (label, non-empty secret) pairs, skipping empty env vars and public origins."""
     merged: dict[str, str] = load_env_values(env_path)
     for key in SENSITIVE_KEYS:
         env_val = os.environ.get(key, "").strip()
         if env_val and key not in merged:
             merged[key] = env_val
-    return [(k, v) for k, v in merged.items() if v and len(v) >= 4]
+    return [
+        (k, v)
+        for k, v in merged.items()
+        if v and len(v) >= 4 and v.rstrip("/") not in PUBLIC_ORIGINS
+    ]
 
 
 def scan_working_tree(repo_root: Path, terms: list[tuple[str, str]]) -> list[str]:

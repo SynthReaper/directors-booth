@@ -59,15 +59,25 @@ def export_media(source: Path, start: str = "00:02:07", duration: int = 29, bitr
         str(orig_en_out),
     ])
 
-    # 3. Dialogue-stripped background bed from 5.1 without center channel
-    pan_filter = f"pan=stereo|FL=FL+0.7*{left_rear}|FR=FR+0.7*{right_rear}"
-    run_ffmpeg([
-        "-y", "-ss", start, "-t", str(duration), "-i", str(source),
-        "-map", "0:a:0",
-        "-af", f"{pan_filter},loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=11",
-        "-ar", "44100", "-c:a", "libmp3lame", "-b:a", bitrate,
-        str(bed_out),
-    ])
+    # 3. Background bed: prefer Blender's official studio Music & Effects stem (zero dialogue bleed!)
+    me_stem = RAW_DIR / "sintel-m+e-st.flac"
+    if me_stem.exists():
+        print(f"Using official M+E stem for zero-bleed background bed: {me_stem.name}")
+        run_ffmpeg([
+            "-y", "-ss", start, "-t", str(duration), "-i", str(me_stem),
+            "-af", f"loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=11",
+            "-ac", "2", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", bitrate,
+            str(bed_out),
+        ])
+    else:
+        pan_filter = f"pan=stereo|FL=FL+0.7*{left_rear}|FR=FR+0.7*{right_rear}"
+        run_ffmpeg([
+            "-y", "-ss", start, "-t", str(duration), "-i", str(source),
+            "-map", "0:a:0",
+            "-af", f"{pan_filter},loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=11",
+            "-ar", "44100", "-c:a", "libmp3lame", "-b:a", bitrate,
+            str(bed_out),
+        ])
 
     # 4. Isolated center channel WAV (local only, for RMS sparklines & Saaras check)
     run_ffmpeg([
@@ -82,12 +92,17 @@ def export_media(source: Path, start: str = "00:02:07", duration: int = 29, bitr
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract Sintel scene clip, orig_en.mp3, bed.mp3, orig_vox.wav")
-    parser.add_argument("--input", type=Path, default=RAW_DIR / "Sintel.2010.1080p.mkv")
+    parser.add_argument("--input", type=Path, default=None)
     parser.add_argument("--start", default="00:02:07")
     parser.add_argument("--duration", type=int, default=29)
     parser.add_argument("--bitrate", default="160k")
     args = parser.parse_args()
-    export_media(args.input, args.start, args.duration, args.bitrate)
+    source = args.input
+    if source is None:
+        p1080 = RAW_DIR / "Sintel.2010.1080p.mkv"
+        p720 = RAW_DIR / "Sintel.2010.720p.mkv"
+        source = p1080 if p1080.exists() else p720
+    export_media(source, args.start, args.duration, args.bitrate)
 
 
 if __name__ == "__main__":

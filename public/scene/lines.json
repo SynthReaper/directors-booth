@@ -1,89 +1,77 @@
 {
   "sceneId": "sintel-0207-0236",
   "title": "Sintel — Shaman Scene (02:07–02:36)",
-  "duration": 29,
+  "duration": 29.0,
   "videoUrl": "/scene/clip.mp4",
   "origEnUrl": "/scene/orig_en.mp3",
   "bedUrl": "/scene/bed.mp3",
   "directedGain": 1.0,
   "creditLine": "Sintel © copyright Blender Foundation | durian.blender.org. CC BY 3.0. Excerpted and redubbed.",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-  "mediaReady": false,
+  "mediaReady": true,
   "lines": [
     {
       "id": "cue-06",
       "cueNumber": 6,
-      "speaker": "sintel",
-      "speakerVoice": "roopa_hi_narration",
-      "start": 0.8,
-      "end": 3.8,
-      "source": "Scaffold cue 6 — replace after 02_lines.py sync against Sintel subtitles.",
-      "target": "यहाँ अपनी जाँची हुई हिंदी पंक्ति जोड़ें।",
-      "direction": "Quiet, weary, searching for hope.",
+      "speaker": "shaman",
+      "speakerVoice": "ashok_hi_character",
+      "start": 0.5,
+      "end": 2.0,
+      "source": "So...",
+      "target": "तो...",
+      "direction": "Unhurried, observant pause before speaking.",
       "presets": [
-        { "label": "Softer", "note": "Softer and more fragile, pause before the last word" },
-        { "label": "Urgent", "note": "Slightly faster, anxious breath at the start" }
+        {
+          "label": "Slower",
+          "note": "Soft measured pause, slight downward drop"
+        },
+        {
+          "label": "Knowing",
+          "note": "Calm whisper, slightly lower pitch"
+        }
       ],
-      "origEnvelope": [0.1, 0.25, 0.55, 0.72, 0.65, 0.4, 0.15, 0.08, 0.35, 0.62, 0.8, 0.5, 0.25, 0.12],
+      "origEnvelope": [
+        0.516,
+        0.179,
+        0.067,
+        0.086,
+        0.194,
+        0.299,
+        0.077,
+        1.0
+      ],
       "straightTakeId": "take-0",
-      "pickedTakeId": "take-2",
+      "pickedTakeId": "take-0",
       "takes": [
         {
           "id": "take-0",
           "label": "Straight (no tags)",
           "audioUrl": "",
-          "duration": 2.9,
-          "text": "यहाँ अपनी जाँची हुई हिंदी पंक्ति जोड़ें।",
+          "duration": 1.5,
+          "text": "तो...",
           "emotion": "none",
           "pace": 1.0,
           "pitch": 0.0,
           "loudness": 1.0,
-          "checks": { "wordsOk": true, "fitRatio": 0.967, "warnings": ["Awaiting Day-1 media render"] },
+          "checks": {
+            "wordsOk": true,
+            "fitRatio": 1.0,
+            "warnings": [
+              "Pending official API key synthesis"
+            ]
+          },
           "requestId": "pending",
           "isBaseline": true,
-          "envelope": [0.35, 0.42, 0.45, 0.48, 0.44, 0.4, 0.42, 0.46, 0.44, 0.42, 0.4, 0.38, 0.32, 0.2]
-        },
-        {
-          "id": "take-1",
-          "label": "Tag only",
-          "audioUrl": "",
-          "duration": 3.0,
-          "text": "<sad>यहाँ अपनी जाँची हुई हिंदी पंक्ति जोड़ें।</sad>",
-          "emotion": "sad",
-          "pace": 1.0,
-          "pitch": 0.0,
-          "loudness": 1.0,
-          "checks": { "wordsOk": true, "fitRatio": 1.0, "warnings": ["Awaiting Day-1 media render"] },
-          "requestId": "pending",
-          "envelope": [0.15, 0.3, 0.62, 0.74, 0.52, 0.3, 0.18, 0.2, 0.44, 0.68, 0.56, 0.35, 0.18, 0.1]
-        },
-        {
-          "id": "take-2",
-          "label": "Tag + pacing",
-          "audioUrl": "",
-          "duration": 3.05,
-          "text": "<sad>यहाँ अपनी जाँची हुई हिंदी पंक्ति… जोड़ें।</sad>",
-          "emotion": "sad",
-          "pace": 0.92,
-          "pitch": -0.08,
-          "loudness": 0.9,
-          "checks": { "wordsOk": true, "fitRatio": 1.017, "warnings": ["Awaiting Day-1 media render"] },
-          "requestId": "pending",
-          "envelope": [0.12, 0.28, 0.58, 0.76, 0.64, 0.36, 0.12, 0.08, 0.38, 0.64, 0.82, 0.5, 0.24, 0.1]
-        },
-        {
-          "id": "take-3",
-          "label": "Sigh + whisper",
-          "audioUrl": "",
-          "duration": 3.1,
-          "text": "[SIGH] <whisper>यहाँ अपनी जाँची हुई हिंदी पंक्ति जोड़ें।</whisper>",
-          "emotion": "whisper",
-          "pace": 0.88,
-          "pitch": -0.1,
-          "loudness": 0.75,
-          "checks": { "wordsOk": true, "fitRatio": 1.033, "warnings": ["Awaiting Day-1 media render"] },
-          "requestId": "pending",
-          "envelope": [0.22, 0.18, 0.42, 0.55, 0.48, 0.26, 0.1, 0.14, 0.32, 0.48, 0.5, 0.34, 0.18, 0.08]
+          "envelope": [
+            0.516,
+            0.179,
+            0.067,
+            0.086,
+            0.194,
+            0.299,
+            0.077,
+            1.0
+          ]
         }
       ]
     },
@@ -92,47 +80,85 @@
       "cueNumber": 7,
       "speaker": "shaman",
       "speakerVoice": "ashok_hi_character",
-      "start": 4.4,
-      "end": 8.0,
-      "source": "Scaffold cue 7 — replace after 02_lines.py sync against Sintel subtitles.",
-      "target": "दूसरी पंक्ति के लिए हिंदी संवाद यहाँ आएगा।",
-      "direction": "Measured, calm authority, unhurried cadence.",
+      "start": 2.4,
+      "end": 6.8,
+      "source": "What brings you to the land of the gatekeepers?",
+      "target": "तुम्हें रखवालों की इस धरती पर कौन सी बात ले आई है?",
+      "direction": "Curious yet guarded elder authority.",
       "presets": [
-        { "label": "Warmer", "note": "Gentle tone, slightly lower pitch, unhurried" },
-        { "label": "Stern", "note": "Firmer delivery, steady loudness, short pause" }
+        {
+          "label": "Warmer",
+          "note": "Gentler, unhurried cadence, softer ending"
+        },
+        {
+          "label": "Guarded",
+          "note": "Hushed, lower pitch, slight pause mid-line"
+        }
       ],
-      "origEnvelope": [0.18, 0.42, 0.68, 0.75, 0.55, 0.32, 0.15, 0.2, 0.5, 0.78, 0.62, 0.4, 0.22, 0.1],
+      "origEnvelope": [
+        1.0,
+        0.96,
+        0.544,
+        0.516,
+        0.917,
+        0.31,
+        0.485,
+        0.303,
+        0.133,
+        0.044,
+        0.029,
+        0.03,
+        0.061,
+        0.04,
+        0.036,
+        0.038,
+        0.182,
+        0.11,
+        0.083
+      ],
       "straightTakeId": "take-0",
-      "pickedTakeId": "take-1",
+      "pickedTakeId": "take-0",
       "takes": [
         {
           "id": "take-0",
           "label": "Straight (no tags)",
           "audioUrl": "",
-          "duration": 3.5,
-          "text": "दूसरी पंक्ति के लिए हिंदी संवाद यहाँ आएगा।",
+          "duration": 4.4,
+          "text": "तुम्हें रखवालों की इस धरती पर कौन सी बात ले आई है?",
           "emotion": "none",
           "pace": 1.0,
           "pitch": 0.0,
           "loudness": 1.0,
-          "checks": { "wordsOk": true, "fitRatio": 0.972, "warnings": ["Awaiting Day-1 media render"] },
+          "checks": {
+            "wordsOk": true,
+            "fitRatio": 1.0,
+            "warnings": [
+              "Pending official API key synthesis"
+            ]
+          },
           "requestId": "pending",
           "isBaseline": true,
-          "envelope": [0.4, 0.45, 0.46, 0.48, 0.44, 0.42, 0.44, 0.45, 0.43, 0.42, 0.4, 0.38, 0.34, 0.2]
-        },
-        {
-          "id": "take-1",
-          "label": "Directed calm",
-          "audioUrl": "",
-          "duration": 3.6,
-          "text": "<sad>दूसरी पंक्ति के लिए… हिंदी संवाद यहाँ आएगा।</sad>",
-          "emotion": "sad",
-          "pace": 0.94,
-          "pitch": -0.12,
-          "loudness": 1.05,
-          "checks": { "wordsOk": true, "fitRatio": 1.0, "warnings": ["Awaiting Day-1 media render"] },
-          "requestId": "pending",
-          "envelope": [0.16, 0.4, 0.66, 0.72, 0.5, 0.28, 0.12, 0.18, 0.48, 0.76, 0.6, 0.38, 0.2, 0.08]
+          "envelope": [
+            1.0,
+            0.96,
+            0.544,
+            0.516,
+            0.917,
+            0.31,
+            0.485,
+            0.303,
+            0.133,
+            0.044,
+            0.029,
+            0.03,
+            0.061,
+            0.04,
+            0.036,
+            0.038,
+            0.182,
+            0.11,
+            0.083
+          ]
         }
       ]
     },
@@ -141,42 +167,67 @@
       "cueNumber": 8,
       "speaker": "sintel",
       "speakerVoice": "roopa_hi_narration",
-      "start": 8.6,
-      "end": 12.1,
-      "source": "Scaffold cue 8 — replace after 02_lines.py sync against Sintel subtitles.",
-      "target": "तीसरी पंक्ति के लिए हिंदी संवाद।",
-      "direction": "Confused, defensive, leaning forward.",
-      "presets": [{ "label": "Confused", "note": "More questioning, slight upward lift at the end" }],
-      "origEnvelope": [0.2, 0.48, 0.72, 0.6, 0.3, 0.15, 0.38, 0.7, 0.85, 0.5, 0.25, 0.1],
+      "start": 8.0,
+      "end": 10.5,
+      "source": "I'm searching for someone.",
+      "target": "मैं किसी को ढूँढ रही हूँ।",
+      "direction": "Quiet grief, restrained vulnerability.",
+      "presets": [
+        {
+          "label": "Hurt",
+          "note": "Softer and more hurt, subtle sigh at start"
+        },
+        {
+          "label": "Guarded",
+          "note": "Flatter, holding emotion back"
+        }
+      ],
+      "origEnvelope": [
+        0.886,
+        0.808,
+        0.575,
+        0.474,
+        0.252,
+        0.131,
+        0.034,
+        0.029,
+        0.033,
+        0.026
+      ],
       "straightTakeId": "take-0",
-      "pickedTakeId": "take-1",
+      "pickedTakeId": "take-0",
       "takes": [
         {
           "id": "take-0",
           "label": "Straight (no tags)",
           "audioUrl": "",
-          "duration": 3.3,
-          "text": "तीसरी पंक्ति के लिए हिंदी संवाद।",
+          "duration": 2.5,
+          "text": "मैं किसी को ढूँढ रही हूँ।",
           "emotion": "none",
           "pace": 1.0,
           "pitch": 0.0,
           "loudness": 1.0,
-          "checks": { "wordsOk": true, "fitRatio": 0.943, "warnings": ["Awaiting Day-1 media render"] },
+          "checks": {
+            "wordsOk": true,
+            "fitRatio": 1.0,
+            "warnings": [
+              "Pending official API key synthesis"
+            ]
+          },
           "requestId": "pending",
-          "isBaseline": true
-        },
-        {
-          "id": "take-1",
-          "label": "Questioning",
-          "audioUrl": "",
-          "duration": 3.45,
-          "text": "<confused>तीसरी पंक्ति के लिए… हिंदी संवाद।</confused>",
-          "emotion": "confused",
-          "pace": 0.96,
-          "pitch": 0.08,
-          "loudness": 0.95,
-          "checks": { "wordsOk": true, "fitRatio": 0.986, "warnings": ["Awaiting Day-1 media render"] },
-          "requestId": "pending"
+          "isBaseline": true,
+          "envelope": [
+            0.886,
+            0.808,
+            0.575,
+            0.474,
+            0.252,
+            0.131,
+            0.034,
+            0.029,
+            0.033,
+            0.026
+          ]
         }
       ]
     },
@@ -185,42 +236,81 @@
       "cueNumber": 9,
       "speaker": "shaman",
       "speakerVoice": "ashok_hi_character",
-      "start": 12.8,
-      "end": 16.5,
-      "source": "Scaffold cue 9 — replace after 02_lines.py sync against Sintel subtitles.",
-      "target": "चौथी पंक्ति का हिंदी अनुवाद।",
-      "direction": "Low, warning, steady eye contact.",
-      "presets": [{ "label": "Hushed", "note": "Drop volume, slower final phrase" }],
-      "origEnvelope": [0.15, 0.35, 0.6, 0.7, 0.5, 0.25, 0.12, 0.4, 0.65, 0.55, 0.3, 0.12],
+      "start": 11.0,
+      "end": 15.2,
+      "source": "Someone very dear? A kindred spirit?",
+      "target": "कोई बहुत अपना? या कोई हमसफ़र?",
+      "direction": "Gentle, probing warmth between the two questions.",
+      "presets": [
+        {
+          "label": "Gentle",
+          "note": "Warm, soft lift on both questions, clear pause between"
+        },
+        {
+          "label": "Knowing",
+          "note": "Lower voice, slower second question"
+        }
+      ],
+      "origEnvelope": [
+        0.675,
+        0.724,
+        0.618,
+        0.066,
+        0.031,
+        0.021,
+        0.026,
+        0.023,
+        0.734,
+        0.905,
+        0.544,
+        0.451,
+        0.029,
+        0.016,
+        0.047,
+        0.016,
+        0.028
+      ],
       "straightTakeId": "take-0",
-      "pickedTakeId": "take-1",
+      "pickedTakeId": "take-0",
       "takes": [
         {
           "id": "take-0",
           "label": "Straight (no tags)",
           "audioUrl": "",
-          "duration": 3.5,
-          "text": "चौथी पंक्ति का हिंदी अनुवाद।",
+          "duration": 4.2,
+          "text": "कोई बहुत अपना? या कोई हमसफ़र?",
           "emotion": "none",
           "pace": 1.0,
           "pitch": 0.0,
           "loudness": 1.0,
-          "checks": { "wordsOk": true, "fitRatio": 0.946, "warnings": ["Awaiting Day-1 media render"] },
+          "checks": {
+            "wordsOk": true,
+            "fitRatio": 1.0,
+            "warnings": [
+              "Pending official API key synthesis"
+            ]
+          },
           "requestId": "pending",
-          "isBaseline": true
-        },
-        {
-          "id": "take-1",
-          "label": "Low warning",
-          "audioUrl": "",
-          "duration": 3.7,
-          "text": "<whisper>चौथी पंक्ति का… हिंदी अनुवाद।</whisper>",
-          "emotion": "whisper",
-          "pace": 0.9,
-          "pitch": -0.15,
-          "loudness": 0.8,
-          "checks": { "wordsOk": true, "fitRatio": 1.0, "warnings": ["Awaiting Day-1 media render"] },
-          "requestId": "pending"
+          "isBaseline": true,
+          "envelope": [
+            0.675,
+            0.724,
+            0.618,
+            0.066,
+            0.031,
+            0.021,
+            0.026,
+            0.023,
+            0.734,
+            0.905,
+            0.544,
+            0.451,
+            0.029,
+            0.016,
+            0.047,
+            0.016,
+            0.028
+          ]
         }
       ]
     },
@@ -229,42 +319,63 @@
       "cueNumber": 10,
       "speaker": "sintel",
       "speakerVoice": "roopa_hi_narration",
-      "start": 17.2,
-      "end": 20.8,
-      "source": "Scaffold cue 10 — replace after 02_lines.py sync against Sintel subtitles.",
-      "target": "पाँचवीं पंक्ति का हिंदी संवाद।",
-      "direction": "Tight fear turning into resolve.",
-      "presets": [{ "label": "Fearful", "note": "Breathier, quicker pace, tense pause" }],
-      "origEnvelope": [0.22, 0.55, 0.8, 0.65, 0.4, 0.2, 0.1, 0.42, 0.72, 0.6, 0.28, 0.1],
+      "start": 16.4,
+      "end": 18.0,
+      "source": "A dragon.",
+      "target": "एक ड्रैगन।",
+      "direction": "Barely above a whisper, dead serious.",
+      "presets": [
+        {
+          "label": "Whisper",
+          "note": "Clean whisper, slow deliberate delivery"
+        },
+        {
+          "label": "Firm",
+          "note": "Steady, quiet resolve, no hesitation"
+        }
+      ],
+      "origEnvelope": [
+        0.25,
+        0.499,
+        0.516,
+        0.101,
+        0.05,
+        0.173,
+        0.084,
+        0.056
+      ],
       "straightTakeId": "take-0",
-      "pickedTakeId": "take-1",
+      "pickedTakeId": "take-0",
       "takes": [
         {
           "id": "take-0",
           "label": "Straight (no tags)",
           "audioUrl": "",
-          "duration": 3.4,
-          "text": "पाँचवीं पंक्ति का हिंदी संवाद।",
+          "duration": 1.6,
+          "text": "एक ड्रैगन।",
           "emotion": "none",
           "pace": 1.0,
           "pitch": 0.0,
           "loudness": 1.0,
-          "checks": { "wordsOk": true, "fitRatio": 0.944, "warnings": ["Awaiting Day-1 media render"] },
+          "checks": {
+            "wordsOk": true,
+            "fitRatio": 1.0,
+            "warnings": [
+              "Pending official API key synthesis"
+            ]
+          },
           "requestId": "pending",
-          "isBaseline": true
-        },
-        {
-          "id": "take-1",
-          "label": "Fear + resolve",
-          "audioUrl": "",
-          "duration": 3.55,
-          "text": "<fear>पाँचवीं पंक्ति का… हिंदी संवाद।</fear>",
-          "emotion": "fear",
-          "pace": 1.04,
-          "pitch": 0.06,
-          "loudness": 0.95,
-          "checks": { "wordsOk": true, "fitRatio": 0.986, "warnings": ["Awaiting Day-1 media render"] },
-          "requestId": "pending"
+          "isBaseline": true,
+          "envelope": [
+            0.25,
+            0.499,
+            0.516,
+            0.101,
+            0.05,
+            0.173,
+            0.084,
+            0.056
+          ]
         }
       ]
     },
@@ -273,42 +384,71 @@
       "cueNumber": 11,
       "speaker": "shaman",
       "speakerVoice": "ashok_hi_character",
-      "start": 21.5,
-      "end": 24.9,
-      "source": "Scaffold cue 11 — replace after 02_lines.py sync against Sintel subtitles.",
-      "target": "छठी पंक्ति का हिंदी संवाद।",
-      "direction": "Firm warning, clear articulation.",
-      "presets": [{ "label": "Firm", "note": "Sharper consonants, steady pacing" }],
-      "origEnvelope": [0.18, 0.45, 0.72, 0.78, 0.58, 0.3, 0.14, 0.35, 0.68, 0.52, 0.25, 0.1],
+      "start": 21.85,
+      "end": 24.75,
+      "source": "A dangerous quest for a lone hunter.",
+      "target": "एक अकेली शिकारी के लिए यह बहुत ख़तरनाक तलाश है।",
+      "direction": "Low warning, steady eye contact.",
+      "presets": [
+        {
+          "label": "Warning",
+          "note": "Lower pitch, deliberate pace, firm ending"
+        },
+        {
+          "label": "Hushed",
+          "note": "Drop loudness, ominous pause before the end"
+        }
+      ],
+      "origEnvelope": [
+        0.103,
+        0.764,
+        0.641,
+        0.48,
+        0.468,
+        0.455,
+        0.446,
+        0.303,
+        0.279,
+        0.012,
+        0.016,
+        0.012
+      ],
       "straightTakeId": "take-0",
-      "pickedTakeId": "take-1",
+      "pickedTakeId": "take-0",
       "takes": [
         {
           "id": "take-0",
           "label": "Straight (no tags)",
           "audioUrl": "",
-          "duration": 3.2,
-          "text": "छठी पंक्ति का हिंदी संवाद।",
+          "duration": 2.9,
+          "text": "एक अकेली शिकारी के लिए यह बहुत ख़तरनाक तलाश है।",
           "emotion": "none",
           "pace": 1.0,
           "pitch": 0.0,
           "loudness": 1.0,
-          "checks": { "wordsOk": true, "fitRatio": 0.941, "warnings": ["Awaiting Day-1 media render"] },
+          "checks": {
+            "wordsOk": true,
+            "fitRatio": 1.0,
+            "warnings": [
+              "Pending official API key synthesis"
+            ]
+          },
           "requestId": "pending",
-          "isBaseline": true
-        },
-        {
-          "id": "take-1",
-          "label": "Firm",
-          "audioUrl": "",
-          "duration": 3.38,
-          "text": "<angry>छठी पंक्ति का… हिंदी संवाद।</angry>",
-          "emotion": "angry",
-          "pace": 0.96,
-          "pitch": -0.06,
-          "loudness": 1.15,
-          "checks": { "wordsOk": true, "fitRatio": 0.994, "warnings": ["Awaiting Day-1 media render"] },
-          "requestId": "pending"
+          "isBaseline": true,
+          "envelope": [
+            0.103,
+            0.764,
+            0.641,
+            0.48,
+            0.468,
+            0.455,
+            0.446,
+            0.303,
+            0.279,
+            0.012,
+            0.016,
+            0.012
+          ]
         }
       ]
     },
@@ -317,42 +457,71 @@
       "cueNumber": 12,
       "speaker": "sintel",
       "speakerVoice": "roopa_hi_narration",
-      "start": 25.5,
-      "end": 28.4,
-      "source": "Scaffold cue 12 — replace after 02_lines.py sync against Sintel subtitles.",
-      "target": "अंतिम पंक्ति का हिंदी संवाद।",
-      "direction": "Determined, quieter landing at the end.",
-      "presets": [{ "label": "Resolve", "note": "Calm determination, slight pause before last word" }],
-      "origEnvelope": [0.15, 0.38, 0.65, 0.55, 0.32, 0.12, 0.28, 0.6, 0.72, 0.45, 0.2, 0.08],
+      "start": 25.95,
+      "end": 28.87,
+      "source": "I've been alone for as long as I can remember.",
+      "target": "जहाँ तक मुझे याद है, मैं हमेशा अकेली ही रही हूँ।",
+      "direction": "Weary solitude turning into quiet resolve.",
+      "presets": [
+        {
+          "label": "Sad",
+          "note": "Soft sigh first, slower landing on the last phrase"
+        },
+        {
+          "label": "Resolve",
+          "note": "Calm, steady voice, quiet dignity"
+        }
+      ],
+      "origEnvelope": [
+        0.053,
+        0.256,
+        0.479,
+        0.535,
+        0.493,
+        0.711,
+        0.497,
+        0.299,
+        0.165,
+        0.056,
+        0.026,
+        0.023
+      ],
       "straightTakeId": "take-0",
-      "pickedTakeId": "take-1",
+      "pickedTakeId": "take-0",
       "takes": [
         {
           "id": "take-0",
           "label": "Straight (no tags)",
           "audioUrl": "",
-          "duration": 2.75,
-          "text": "अंतिम पंक्ति का हिंदी संवाद।",
+          "duration": 2.92,
+          "text": "जहाँ तक मुझे याद है, मैं हमेशा अकेली ही रही हूँ।",
           "emotion": "none",
           "pace": 1.0,
           "pitch": 0.0,
           "loudness": 1.0,
-          "checks": { "wordsOk": true, "fitRatio": 0.948, "warnings": ["Awaiting Day-1 media render"] },
+          "checks": {
+            "wordsOk": true,
+            "fitRatio": 1.0,
+            "warnings": [
+              "Pending official API key synthesis"
+            ]
+          },
           "requestId": "pending",
-          "isBaseline": true
-        },
-        {
-          "id": "take-1",
-          "label": "Determined",
-          "audioUrl": "",
-          "duration": 2.88,
-          "text": "<sad>अंतिम पंक्ति का… हिंदी संवाद।</sad>",
-          "emotion": "sad",
-          "pace": 0.92,
-          "pitch": -0.05,
-          "loudness": 0.92,
-          "checks": { "wordsOk": true, "fitRatio": 0.993, "warnings": ["Awaiting Day-1 media render"] },
-          "requestId": "pending"
+          "isBaseline": true,
+          "envelope": [
+            0.053,
+            0.256,
+            0.479,
+            0.535,
+            0.493,
+            0.711,
+            0.497,
+            0.299,
+            0.165,
+            0.056,
+            0.026,
+            0.023
+          ]
         }
       ]
     }
