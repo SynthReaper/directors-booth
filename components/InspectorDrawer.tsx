@@ -51,7 +51,7 @@ export function InspectorDrawer({
         >
           <div className="flex h-11 items-center justify-between border-b border-[#222226] px-3.5">
             <h2 className="timecode text-[10px] font-semibold uppercase tracking-wider text-zinc-200">
-              Take QA &amp; Beta Log
+              Settings &amp; Feedback
             </h2>
             <button
               type="button"

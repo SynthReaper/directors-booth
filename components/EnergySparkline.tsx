@@ -29,10 +29,10 @@ export function EnergySparkline({ original, take }: EnergySparklineProps) {
   return (
     <div className="rounded-sm border border-[#222226] bg-[#0B0B0D] px-2.5 py-2">
       <div className="mb-1 flex items-center justify-between timecode text-[9px] uppercase tracking-wider text-zinc-500">
-        <span>RMS Contour</span>
+        <span>Volume Shape</span>
         <div className="flex items-center gap-2.5">
-          <span className="text-zinc-400">— — Orig</span>
-          <span className="text-amber-400">—— Take</span>
+          <span className="text-zinc-400">— — English</span>
+          <span className="text-amber-400">—— Active</span>
         </div>
       </div>
       <svg viewBox={`0 0 ${width} ${height}`} className="h-10 w-full" aria-hidden="true">

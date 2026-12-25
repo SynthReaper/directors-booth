@@ -89,7 +89,7 @@ export function Booth({
         <p className="mt-1 line-clamp-1 text-[11px] text-zinc-500">{line.source}</p>
         <p className="mt-1 text-[11px] text-zinc-300">
           <span className="timecode mr-1.5 text-[9px] uppercase tracking-wider text-amber-400">
-            Note
+            Acting
           </span>
           {line.direction}
         </p>
@@ -98,8 +98,8 @@ export function Booth({
       {/* Compact Take List (0–3) */}
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3.5 py-2.5">
         <div className="mb-1.5 flex items-center justify-between timecode text-[9px] uppercase tracking-wider text-zinc-500">
-          <span>Takes ({line.takes.length})</span>
-          <span>Keys 0–3</span>
+          <span>Versions ({line.takes.length})</span>
+          <span>Press 0–3 to hear</span>
         </div>
 
         <div className="divide-y divide-[#1D1D22] overflow-hidden rounded-sm border border-[#222226] bg-[#0B0B0D]">
@@ -181,9 +181,9 @@ export function Booth({
         <div className="flex items-center justify-between gap-2">
           <label
             htmlFor="director-note"
-            className="timecode text-[9px] uppercase tracking-wider text-zinc-500"
+            className="timecode text-[9px] uppercase tracking-wider text-zinc-400"
           >
-            Director&apos;s Note
+            How should this line sound?
           </label>
           <div className="flex gap-1">
             {line.presets.map((preset) => (
@@ -221,7 +221,13 @@ export function Booth({
             )}
           </button>
         </div>
-        {retakeStatus && <p className="truncate text-[10px] text-zinc-400">{retakeStatus}</p>}
+        {retakeStatus ? (
+          <p className="truncate text-[10px] text-zinc-400">{retakeStatus}</p>
+        ) : (
+          <p className="truncate text-[10px] text-zinc-500">
+            Changes delivery only — Hindi words stay exact ({note.length}/{MAX_NOTE_CHARS}).
+          </p>
+        )}
       </form>
     </aside>
   );

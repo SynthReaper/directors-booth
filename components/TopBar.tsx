@@ -38,10 +38,10 @@ export function TopBar({
 }: TopBarProps) {
   const [helpOpen, setHelpOpen] = useState(false);
 
-  const modes: Array<{ id: TrackMode; label: string }> = [
-    { id: 'original', label: 'Original' },
-    { id: 'straight', label: 'Straight' },
-    { id: 'directed', label: 'Directed' },
+  const modes: Array<{ id: TrackMode; label: string; tip: string }> = [
+    { id: 'original', label: 'Original', tip: 'Original English scene audio' },
+    { id: 'straight', label: 'Straight', tip: 'Same Hindi voice with no acting direction' },
+    { id: 'directed', label: 'Directed', tip: 'Same Hindi voice with acting direction' },
   ];
 
   return (
@@ -72,6 +72,7 @@ export function TopBar({
                 key={item.id}
                 type="button"
                 role="tab"
+                title={item.tip}
                 aria-selected={active}
                 onClick={() => onChangeMode(item.id)}
                 className={`relative rounded-sm px-3 py-1 text-[11px] font-medium transition-colors ${
@@ -145,7 +146,7 @@ export function TopBar({
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" weight="bold" />
-            <span className="hidden lg:inline">QA</span>
+            <span className="hidden lg:inline">Details</span>
           </button>
 
           <button
