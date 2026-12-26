@@ -9,6 +9,7 @@ import { LineStrip } from '@/components/LineStrip';
 import { Booth } from '@/components/Booth';
 import { InspectorDrawer } from '@/components/InspectorDrawer';
 import { BoothAudioEngine } from '@/lib/audioEngine';
+import { summarizeFeedback } from '@/lib/feedback';
 import type {
   BlindVote,
   DirectResponse,
@@ -301,6 +302,7 @@ export default function DirectorsBoothPage() {
     const payload = {
       generatedAt: new Date().toISOString(),
       sceneId: manifest.sceneId,
+      summary: summarizeFeedback(feedbackLog),
       blindVotes,
       feedbackLog,
     };

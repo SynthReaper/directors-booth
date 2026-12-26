@@ -7,6 +7,7 @@ import {
   verifyWordsUnchanged,
 } from '@/lib/guards';
 import { buildQuotaCookie, readQuotaCookie } from '@/lib/rateLimit';
+import { summarizeFeedback } from '@/lib/feedback';
 
 describe('validateBalancedEmotionTags', () => {
   it('accepts balanced emotion tag and allowed sound tags', () => {
@@ -91,5 +92,18 @@ describe('HMAC quota cookie', () => {
   it('rejects cookie signed with wrong secret', () => {
     const raw = buildQuotaCookie(4, secret);
     expect(readQuotaCookie(raw, 'different-secret').count).toBe(0);
+  });
+});
+
+describe('summarizeFeedback', () => {
+  it('aggregates failure counts by reason and emotion', () => {
+    const summary = summarizeFeedback([
+      { lineId: 'cue-06', takeId: 'take-1', emotion: 'sad', requestId: 'r1', reason: 'Emotion faded', timestamp: 't1' },
+      { lineId: 'cue-08', takeId: 'take-2', emotion: 'sad', requestId: 'r2', reason: 'Tag read aloud', timestamp: 't2' },
+      { lineId: 'cue-10', takeId: 'take-1', emotion: 'whisper', requestId: 'r3', reason: 'Emotion faded', timestamp: 't3' },
+    ]);
+    expect(summary.totalFlags).toBe(3);
+    expect(summary.byReason).toEqual({ 'Emotion faded': 2, 'Tag read aloud': 1 });
+    expect(summary.byEmotion).toEqual({ sad: 2, whisper: 1 });
   });
 });

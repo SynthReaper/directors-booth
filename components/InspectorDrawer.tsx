@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { DownloadSimple, Flag, X } from '@phosphor-icons/react';
+import { summarizeFeedback } from '@/lib/feedback';
 import type { FeedbackEntry, Line, Take } from '@/lib/types';
 
 interface InspectorDrawerProps {
@@ -38,6 +39,9 @@ export function InspectorDrawer({
   onFlagMiss,
   onDownloadReport,
 }: InspectorDrawerProps) {
+  const summary = summarizeFeedback(feedbackLog);
+  const topReasons = Object.entries(summary.byReason).sort((a, b) => b[1] - a[1]);
+
   return (
     <AnimatePresence>
       {open && (
@@ -154,9 +158,21 @@ export function InspectorDrawer({
               </div>
             </div>
 
-            <p className="timecode text-[10px] text-zinc-500">
-              Logged flags: <span className="text-zinc-200">{feedbackLog.length}</span>
-            </p>
+            <div className="space-y-1 text-[10px] text-zinc-500">
+              <p className="timecode">
+                Logged flags: <span className="text-zinc-200">{summary.totalFlags}</span>
+              </p>
+              {topReasons.length > 0 && (
+                <ul className="space-y-0.5 rounded-sm border border-[#222226] bg-[#0B0B0D] p-2">
+                  {topReasons.map(([reason, count]) => (
+                    <li key={reason} className="flex justify-between">
+                      <span className="text-zinc-400">{reason}</span>
+                      <span className="timecode text-amber-400">{count}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
 
           <div className="border-t border-[#222226] p-3">

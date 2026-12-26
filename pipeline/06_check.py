@@ -10,11 +10,14 @@ so Web Audio applies matched loudness to live /api/take retakes.
 from __future__ import annotations
 
 import math
+import re
 import struct
 import wave
 from pathlib import Path
 
 from common import (
+    ALLOWED_EMOTIONS,
+    ALLOWED_SOUNDS,
     PUBLIC_SCENE,
     TAKES_DIR,
     TARGET_LUFS,
@@ -26,6 +29,64 @@ from common import (
     run_ffmpeg,
     save_json,
 )
+
+# Phrases that indicate TTS accidentally read an emotion or sound tag aloud.
+TAG_LEAK_TERMS = tuple(ALLOWED_EMOTIONS) + tuple(s.lower() for s in ALLOWED_SOUNDS)
+
+
+def detect_tag_leak(transcript: str) -> list[str]:
+    """Flag any allowlisted emotion/sound tag names spoken aloud in a Saaras transcript."""
+    if not transcript:
+        return []
+    lower = transcript.lower()
+    found: list[str] = []
+    for term in TAG_LEAK_TERMS:
+        if re.search(rf"\b{re.escape(term)}\b", lower):
+            found.append(term)
+    return found
+
+
+def detect_audio_issues(wav_path: Path) -> list[str]:
+    """
+    Inspect PCM16 WAV for common synthesis defects:
+      - Empty or near-silent clip (RMS < 0.005)
+      - Hard clipping (> 0.5% of samples at full scale >= 32760)
+      - Excessive leading silence (> 0.45 s before speech onset)
+    """
+    issues: list[str] = []
+    if not wav_path.exists():
+        return ["missing_wav"]
+
+    with wave.open(str(wav_path), "rb") as wf:
+        sr = wf.getframerate() or 16000
+        n_frames = wf.getnframes()
+        n_ch = wf.getnchannels()
+        if n_frames == 0:
+            return ["empty_audio"]
+        raw = wf.readframes(n_frames)
+
+    samples = struct.unpack(f"<{len(raw) // 2}h", raw)
+    mono = samples[0::n_ch] if n_ch > 1 else samples
+    total = len(mono)
+    if total == 0:
+        return ["empty_audio"]
+
+    mean_sq = sum(s * s for s in mono) / total
+    rms = math.sqrt(mean_sq) / 32768.0
+    if rms < 0.005:
+        issues.append("near_silent")
+
+    clipped = sum(1 for s in mono if abs(s) >= 32760)
+    if clipped / total > 0.005:
+        issues.append("clipped")
+
+    threshold = 32768 * 0.02
+    first_active = next((i for i, s in enumerate(mono) if abs(s) >= threshold), total)
+    leading_sec = first_active / sr
+    if leading_sec > 0.45 and rms >= 0.005:
+        issues.append(f"leading_silence_{leading_sec:.2f}s")
+
+    return issues
 
 
 def compute_rms_envelope(wav_path: Path, bins: int = 60) -> list[float]:
@@ -93,6 +154,17 @@ def main() -> None:
                 continue
             measured = measure_lufs(wav)
             lufs_samples.append(measured)
+            issues = detect_audio_issues(wav)
+            transcript = str(take.get("saarasTranscript", ""))
+            leaks = detect_tag_leak(transcript)
+            warnings = list(take.get("warnings", []))
+            for issue in issues:
+                warnings.append(f"audio:{issue}")
+            for leak in leaks:
+                warnings.append(f"tag_leak:{leak}")
+            take["warnings"] = warnings
+            take["audioIssues"] = issues
+            take["tagLeaks"] = leaks
             mp3_out = TAKES_DIR / f"{entry['id']}_{take['id']}.mp3"
             transcode_to_mp3(wav, mp3_out, bitrate="128k")
             take["audioUrl"] = f"/scene/takes/{mp3_out.name}"
