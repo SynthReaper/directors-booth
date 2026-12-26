@@ -22,8 +22,9 @@ Built solo for the **Sarvam Year-End Hackathon** (Beta Testers track, Dec 25–3
 | --- | --- | --- |
 | **Bulbul** (Sarvam's latest TTS model) | `pipeline/00_audition.py`, `pipeline/05_takes.py`, `app/api/take/route.ts` | Generates `take-0` (untagged same-voice baseline) and directed takes with emotion/sound tags, pace, pitch, and loudness |
 | **Sarvam 105B** | `pipeline/03_adapt.py`, `lib/sarvam.ts`, `app/api/direct/route.ts` | Turns plain-English director notes into structured, word-safe delivery settings |
-| **Saaras** | `pipeline/02_lines.py` | Speech-to-text diarization & round-trip cue checks (`/speech-to-text`) |
-| **Mayura / Sarvam Translate** | `pipeline/03_adapt.py` | Modern-colloquial English → Hindi dialogue adaptation (`/translate`) |
+| **Saaras** | `pipeline/02_lines.py`, `pipeline/06_check.py` | Speech-to-text diarization, round-trip cue checks, and spoken tag-leak detection |
+| **Dictate** | `app/api/dictate/route.ts`, `components/Booth.tsx` | Microphone button letting directors speak acting notes directly into the console |
+| **Mayura / Sarvam Translate** | `pipeline/03_adapt.py`, `pipeline/08_translate_pack.py` | Modern-colloquial English → Hindi and 10-language dialogue adaptation (`/translate`) |
 | **Sarvam Prism** | `pipeline/03_adapt.py` | Text-only QA checking meaning preservation and emotion fit (`prism_qa_check`) |
 
 ## Supported Indian Languages (10)

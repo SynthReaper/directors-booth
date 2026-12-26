@@ -378,6 +378,7 @@ export default function DirectorsBoothPage() {
 
           <Booth
             line={selectedLine}
+            languageCode={languageCode}
             pickedTakeId={selectedLine.pickedTakeId}
             loadingTakeId={loadingTakeId}
             retakeStatus={retakeStatus}

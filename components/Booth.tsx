@@ -1,14 +1,16 @@
 'use client';
 
-import { useState } from 'react';
-import { Check, CircleNotch, Play } from '@phosphor-icons/react';
+import { useRef, useState } from 'react';
+import { Check, CircleNotch, Microphone, Play, Stop } from '@phosphor-icons/react';
 import { EnergySparkline } from './EnergySparkline';
 import { MiniWave } from './BrandMark';
 import { MAX_NOTE_CHARS } from '@/lib/guards';
+import { getLanguageOption } from '@/lib/languages';
 import type { Line, Take } from '@/lib/types';
 
 interface BoothProps {
   line: Line;
+  languageCode: string;
   pickedTakeId: string;
   loadingTakeId: string | null;
   retakeStatus: string | null;
@@ -37,6 +39,7 @@ function deliveryTypography(emotion: string): string {
  */
 export function Booth({
   line,
+  languageCode,
   pickedTakeId,
   loadingTakeId,
   retakeStatus,
@@ -46,7 +49,64 @@ export function Booth({
   onRetake,
 }: BoothProps) {
   const [note, setNote] = useState('');
+  const [recording, setRecording] = useState(false);
+  const [dictating, setDictating] = useState(false);
+  const [dictateMsg, setDictateMsg] = useState<string | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+
   const activeTake = line.takes.find((t) => t.id === pickedTakeId) ?? line.takes[0];
+  const lang = getLanguageOption(languageCode);
+
+  const handleToggleDictate = async () => {
+    setDictateMsg(null);
+    if (recording && recorderRef.current) {
+      recorderRef.current.stop();
+      setRecording(false);
+      return;
+    }
+
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+      setDictateMsg('Microphone unavailable in this browser.');
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      chunksRef.current = [];
+      recorder.ondataavailable = (ev) => {
+        if (ev.data.size > 0) chunksRef.current.push(ev.data);
+      };
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
+        if (blob.size === 0) return;
+        setDictating(true);
+        try {
+          const form = new FormData();
+          form.append('file', blob, 'direction-note.webm');
+          form.append('language_code', 'en-IN');
+          const resp = await fetch('/api/dictate', { method: 'POST', body: form });
+          const data = (await resp.json()) as { transcript?: string; error?: string };
+          if (!resp.ok || !data.transcript) {
+            setDictateMsg(data.error ?? 'Voice note off while live mode is disabled.');
+            return;
+          }
+          setNote(data.transcript.slice(0, MAX_NOTE_CHARS));
+        } catch {
+          setDictateMsg('Network error during dictation.');
+        } finally {
+          setDictating(false);
+        }
+      };
+      recorderRef.current = recorder;
+      recorder.start();
+      setRecording(true);
+    } catch {
+      setDictateMsg('Microphone permission denied.');
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,6 +260,26 @@ export function Booth({
         </div>
 
         <div className="flex gap-1.5">
+          <button
+            type="button"
+            onClick={handleToggleDictate}
+            disabled={dictating || retakeBusy}
+            title={recording ? 'Stop voice note' : 'Dictate acting note (Sarvam Dictate)'}
+            aria-label={recording ? 'Stop voice dictation' : 'Dictate acting note'}
+            className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border transition disabled:opacity-40 ${
+              recording
+                ? 'border-rose-500 bg-rose-500/20 text-rose-400'
+                : 'border-[#2B2B31] bg-[#18181D] text-zinc-300 hover:bg-[#23232A]'
+            }`}
+          >
+            {dictating ? (
+              <CircleNotch className="h-3.5 w-3.5 animate-spin" weight="bold" />
+            ) : recording ? (
+              <Stop className="h-3.5 w-3.5" weight="fill" />
+            ) : (
+              <Microphone className="h-3.5 w-3.5" weight="bold" />
+            )}
+          </button>
           <input
             id="director-note"
             type="text"
@@ -221,11 +301,12 @@ export function Booth({
             )}
           </button>
         </div>
-        {retakeStatus ? (
-          <p className="truncate text-[10px] text-zinc-400">{retakeStatus}</p>
+        {retakeStatus || dictateMsg ? (
+          <p className="truncate text-[10px] text-zinc-400">{retakeStatus ?? dictateMsg}</p>
         ) : (
           <p className="truncate text-[10px] text-zinc-500">
-            Changes delivery only — Hindi words stay exact ({note.length}/{MAX_NOTE_CHARS}).
+            {lang.label} ({lang.code}) · words stay exact ({note.length}/{MAX_NOTE_CHARS})
+            {lang.note ? ` · ${lang.note}` : ''}.
           </p>
         )}
       </form>

@@ -121,6 +121,10 @@ export function InspectorDrawer({
                   <dd className="timecode text-zinc-200">Saaras</dd>
                 </div>
                 <div className="flex justify-between">
+                  <dt className="text-zinc-400">Voice-note dictation</dt>
+                  <dd className="timecode text-zinc-200">Dictate</dd>
+                </div>
+                <div className="flex justify-between">
                   <dt className="text-zinc-400">Colloquial adaptation</dt>
                   <dd className="timecode text-zinc-200">Mayura</dd>
                 </div>
